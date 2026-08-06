@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>深度情境 · MBTI 20题</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+      background: linear-gradient(145deg, #f2f7fb 0%, #e3ecf5 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .container {
+      max-width: 880px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 48px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.5);
+      padding: 32px 28px;
+      transition: all 0.2s;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .title {
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing: -0.3px;
+      color: #0a1e2f;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .title small {
+      font-weight: 400;
+      font-size: 15px;
+      color: #2e5a6e;
+      background: #d4e4ed;
+      padding: 2px 16px;
+      border-radius: 40px;
+    }
+    .progress-text {
+      background: #1d2f3f;
+      color: white;
+      padding: 6px 20px;
+      border-radius: 40px;
+      font-size: 15px;
+      font-weight: 500;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: #d0dee9;
+      border-radius: 12px;
+      margin-bottom: 28px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2a7f6e, #47b09b);
+      border-radius: 12px;
+      transition: width 0.25s ease;
+    }
+    .card {
+      animation: fadeSlide 0.3s ease;
+    }
+    @keyframes fadeSlide {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .home {
+      text-align: center;
+      padding: 20px 8px 10px;
+    }
+    .home h2 {
+      font-size: 32px;
+      font-weight: 700;
+      color: #0a1e2f;
+      margin-bottom: 12px;
+    }
+    .home p {
+      font-size: 17px;
+      color: #1f3a4b;
+      max-width: 560px;
+      margin: 0 auto 24px;
+      line-height: 1.6;
+    }
+    .home .badge {
+      display: inline-block;
+      background: #dfecf3;
+      padding: 6px 20px;
+      border-radius: 30px;
+      font-size: 14px;
+      color: #144a5e;
+      margin-bottom: 28px;
+    }
+    .scenario {
+      background: #eaf3f9;
+      border-radius: 28px;
+      padding: 22px 26px;
+      margin-bottom: 24px;
+      border-left: 6px solid #2a7f6e;
+    }
+    .scenario .label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #1f5a6b;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    .scenario .text {
+      font-size: 17px;
+      font-weight: 450;
+      line-height: 1.7;
+      color: #0a1e2f;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: white;
+      padding: 16px 20px;
+      border-radius: 40px;
+      border: 1.5px solid #d8e7f0;
+      cursor: pointer;
+      transition: all 0.15s;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    }
+    .option-item:hover {
+      border-color: #7fb3c7;
+      background: #f5faff;
+    }
+    /* 选中态：绿色边框 + 淡绿底 */
+    .option-item.selected {
+      border-color: #1d7a68;
+      background: #eaf5f0;
+      box-shadow: 0 0 0 1px #1d7a68;
+    }
+    .option-item input[type="radio"] {
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border: 2px solid #b8cfdd;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: 0.1s;
+      cursor: pointer;
+      position: relative;
+    }
+    .option-item input[type="radio"]:checked {
+      border-color: #1d7a68;
+      background: #1d7a68;
+      box-shadow: inset 0 0 0 4px white, 0 0 0 1px #1d7a68;
+    }
+    .option-item label {
+      font-size: 16px;
+      font-weight: 450;
+      color: #1a3140;
+      cursor: pointer;
+      flex: 1;
+      line-height: 1.5;
+    }
+    .btn-group {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      border: none;
+      background: white;
+      padding: 12px 32px;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 16px;
+      color: #1d3a4a;
+      border: 1.5px solid #cbdbe6;
+      cursor: pointer;
+      transition: 0.15s;
+      flex: 1;
+      min-width: 100px;
+    }
+    .btn-primary {
+      background: #1d3a4a;
+      border: 1.5px solid #1d3a4a;
+      color: white;
+      box-shadow: 0 6px 12px -6px rgba(0, 20, 30, 0.2);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: #0f2a38;
+      transform: scale(0.97);
+    }
+    .btn-primary:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-secondary {
+      background: transparent;
+      border-color: #bccfd9;
+    }
+    .btn-secondary:hover {
+      background: #e5f0f5;
+    }
+    .result {
+      text-align: center;
+      padding: 8px 4px;
+    }
+    .result-type {
+      font-size: 56px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #0e2e3f;
+      background: linear-gradient(135deg, #d9e9f0, #bdd7e3);
+      display: inline-block;
+      padding: 8px 40px;
+      border-radius: 80px;
+      margin-bottom: 16px;
+    }
+    .result-name {
+      font-size: 28px;
+      font-weight: 600;
+      color: #154256;
+      margin-bottom: 8px;
+    }
+    .result-desc {
+      font-size: 18px;
+      color: #1d3f51;
+      max-width: 500px;
+      margin: 0 auto 28px;
+      line-height: 1.6;
+    }
+    .dimension-chart {
+      display: flex;
+      justify-content: space-around;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 28px 0 32px;
+      background: #e7f0f5;
+      padding: 24px 16px;
+      border-radius: 60px;
+    }
+    .dimension-item {
+      min-width: 60px;
+    }
+    .dimension-item .label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #0a2b3b;
+    }
+    .dimension-item .bar-bg {
+      width: 80px;
+      height: 8px;
+      background: #c1d7e3;
+      border-radius: 20px;
+      margin: 6px auto;
+      overflow: hidden;
+    }
+    .dimension-item .bar-fill {
+      height: 100%;
+      border-radius: 20px;
+      background: #1d7a68;
+      width: 50%;
+    }
+    .dimension-item .value {
+      font-size: 13px;
+      font-weight: 500;
+      color: #1b4d5e;
+    }
+    .restart-btn {
+      background: #1d3a4a;
+      border: none;
+      color: white;
+      padding: 14px 44px;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 17px;
+      cursor: pointer;
+      transition: 0.15s;
+      box-shadow: 0 6px 14px rgba(0,20,30,0.15);
+      margin-top: 8px;
+    }
+    .restart-btn:hover {
+      background: #0f2a38;
+      transform: scale(0.97);
+    }
+    .hidden { display: none !important; }
+
+    @media (max-width: 550px) {
+      .container { padding: 20px 16px; }
+      .scenario .text { font-size: 15px; }
+      .result-type { font-size: 38px; padding: 6px 24px; }
+      .dimension-item .bar-bg { width: 50px; }
+      .option-item { padding: 12px 16px; }
+      .btn { padding: 12px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container" id="app">
+  <div class="header">
+    <div class="title">
+      🧠 情境·MBTI
+      <small>20题</small>
+    </div>
+    <div class="progress-text" id="progressText">0 / 20</div>
+  </div>
+  <div class="progress-bar">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <div id="cardContainer">
+    <!-- 由 JS 动态渲染 -->
+  </div>
+</div>
+
+<script>
+  // ============================================================
+  // 1. 题库 — 20道深度情境 (每题100~180字)
+  //    每个选项包含 dim (维度) 和 dir (1=倾向该维度, -1=倾向对立维度)
+  // ============================================================
+  const QUESTIONS = [
+    {
+      id: 1,
+      scenario: '你所在的公司正在经历一轮组织架构调整，你的直属领导突然被调离，新来的领导风格完全不同。他更注重数据和流程，而你原本习惯的是灵活协作。在一次全员会议上，他要求大家重新梳理所有工作流程并提交书面报告。你发现不少同事私下抱怨这种变化，但新领导似乎很坚持。这时，你更倾向于如何应对？',
+      options: [
+        { text: '主动找新领导沟通，分享自己对团队现状的理解，并提出流程优化的具体建议，推动团队尽快适应新节奏', dim: 'E', dir: 1 },
+        { text: '先观察新领导的处事方式和团队的反应，私下和信任的同事交换看法，等局势更明朗后再决定如何表达自己的观点', dim: 'I', dir: 1 }
+      ]
+    },
+    {
+      id: 2,
+      scenario: '你接手了一个跨部门协作项目，目标是在三个月内推出一款面向年轻用户的新产品。市场部提供的用户调研报告显示目标群体偏好简洁实用的功能，但技术团队认为应该加入一些前沿的互动功能来制造话题。产品团队则建议先做最小可行产品，快速上线再迭代。各方观点都有道理，但分歧明显，项目进度已经开始滞后。你会优先推动哪种方向？',
+      options: [
+        { text: '尊重市场数据和用户调研结果，优先确保核心功能稳定可靠，先满足用户基本需求，后续再根据反馈逐步增加创新功能', dim: 'S', dir: 1 },
+        { text: '倾向于采纳技术团队的创意方案，认为独特的功能设计能够形成差异化竞争力，哪怕初期不够完美，也能通过快速迭代优化', dim: 'N', dir: 1 }
+      ]
+    },
+    {
+      id: 3,
+      scenario: '你的好朋友最近陷入了一段非常消耗精力的情感关系，对方总是若即若离，让朋友反复陷入焦虑和自我怀疑。朋友已经好几次深夜打电话向你哭诉，你也耐心地倾听和安慰过。但最近一次见面时，朋友依然在同样的问题里打转，似乎完全没有走出来的迹象。你意识到，继续这样下去可能对朋友没有实质帮助。你会怎么回应？',
+      options: [
+        { text: '坦诚地指出朋友在这段关系中的模式问题，用客观的视角分析利弊，帮助朋友理清思路，鼓励他做出理性的决定', dim: 'T', dir: 1 },
+        { text: '继续给予充分的情感支持，更多地倾听和共情，让朋友感受到无条件的接纳和陪伴，等他内心力量足够时自然会做出选择', dim: 'F', dir: 1 }
+      ]
+    },
+    {
+      id: 4,
+      scenario: '你计划用年假去一个一直向往的国家深度旅行，为期两周。你已经在网上看了很多攻略，收藏了不少推荐路线和打卡点。但你的旅行风格比较随性，不太喜欢被固定行程束缚。同时，你又担心如果不提前规划，可能会错过一些重要的体验或遇到不必要的麻烦。面对这种矛盾心理，你更倾向于怎样安排这次旅行？',
+      options: [
+        { text: '做一个大致的每日行程框架，提前预订好主要的住宿和交通，但每天留出一定机动时间，允许根据当天状态和灵感临时调整', dim: 'J', dir: 1 },
+        { text: '只订好往返机票和第一天住宿，剩下的完全根据到达后的心情、天气和偶遇的当地人推荐来决定，享受未知带来的惊喜', dim: 'P', dir: 1 }
+      ]
+    },
+    {
+      id: 5,
+      scenario: '你刚刚加入一个全新的创业团队，团队目前只有六个人，大家背景各异但都很有想法。创始人希望大家每周五下午开一次“脑暴会”，自由分享任何关于产品、市场或公司文化的想法。第一次脑暴会上，有人提出了一个非常大胆的转型方向，虽然风险高，但一旦成功可能让公司快速起飞。其他人大多持保留态度，气氛有些微妙。你观察到创始人在认真倾听但没表态。你会怎么做？',
+      options: [
+        { text: '大胆接过话头，详细阐述自己对这个转型方向的理解和潜在落地路径，带动讨论氛围，希望大家能更开放地探讨可能性', dim: 'E', dir: 1 },
+        { text: '先在笔记本上记录自己的思考框架，等所有人都发言结束后，再选择性地分享几个关键观察和补充问题，帮助大家更系统地评估这个方向', dim: 'I', dir: 1 }
+      ]
+    },
+    {
+      id: 6,
+      scenario: '你正在负责一个用户增长项目，目标是提升一款在线教育App的周活跃用户数。现有数据表明，用户留存率在第三周有一个明显的下降拐点。你的团队里，数据分析师建议通过优化新手引导流程来改善体验，而用户研究员则认为需要增加社交激励功能来提升用户粘性。两种方案都需要投入不少开发资源，且短期内很难同时推进。你更倾向于优先支持哪个方向？',
+      options: [
+        { text: '优先支持数据分析师的方案，因为新手引导是用户接触产品的第一步，基础体验优化往往能带来更确定、可衡量的留存提升', dim: 'S', dir: 1 },
+        { text: '更倾向用户研究员的创意，因为社交激励能够创造情感连接和用户自传播，虽然效果难以精确预估，但有可能带来指数级的增长突破', dim: 'N', dir: 1 }
+      ]
+    },
+    {
+      id: 7,
+      scenario: '你的团队正在为一个重要客户准备一份竞标方案，这个项目对团队未来一年的发展至关重要。在内部评审会上，你发现方案中的一个核心数据模型存在明显的逻辑漏洞，如果按照这个方案提交，很可能在客户答辩时被专家质疑。但这份方案是你的直属上司主导完成的，他平时非常自信，也期待这次能顺利中标。你内心清楚这个问题的严重性，但公开提出可能会让上司难堪。你会如何处理？',
+      options: [
+        { text: '在评审会上直接、客观地指出数据模型的问题，并提出具体的修正建议，认为对项目负责比维护个人面子更重要', dim: 'T', dir: 1 },
+        { text: '先私下找上司沟通，用委婉的方式表达自己的担忧，并给出替代方案，让他自己决定是否在评审会上讨论或修改', dim: 'F', dir: 1 }
+      ]
+    },
+    {
+      id: 8,
+      scenario: '你决定利用业余时间学习一项新技能——比如一门新的编程语言或一种乐器。你给自己定了一个目标：在三个月内达到能够独立完成一个小项目的水平。你发现网上有大量免费资源和课程，但内容非常庞杂，质量也参差不齐。同时，你朋友推荐了一位经验丰富的私人教练，费用不低，但可以为你定制学习路径并提供即时反馈。面对这两种截然不同的学习路径，你更倾向于选择哪种方式？',
+      options: [
+        { text: '选择跟随私人教练，因为结构化、有反馈的学习路径能让你高效利用有限时间，避免走弯路，快速达到目标', dim: 'J', dir: 1 },
+        { text: '选择自己探索线上资源，因为这样更灵活、成本更低，而且过程中可以接触更多样化的内容，发现意想不到的兴趣点', dim: 'P', dir: 1 }
+      ]
+    },
+    {
+      id: 9,
+      scenario: '你是公司内部一个兴趣社团的发起人之一，社团定期组织读书分享会。最近几次活动的参与人数明显下降，部分老成员私下表示活动形式有些单调。你和其他两位发起人讨论改革方案，一位建议引入更多互动游戏和奖品激励，另一位认为应该邀请外部嘉宾来做主题分享。你觉得这两种方式都有吸引力，但社团的预算和核心成员的时间都非常有限。你更希望推动哪种方向？',
+      options: [
+        { text: '倾向于引入互动游戏和奖品激励，因为这种形式能快速调动现场气氛，降低参与门槛，吸引更多平时不太活跃的同事加入', dim: 'E', dir: 1 },
+        { text: '更倾向于邀请外部嘉宾做深度主题分享，因为高质量的内容能够真正留住老成员，建立社团的口碑和长期吸引力', dim: 'I', dir: 1 }
+      ]
+    },
+    {
+      id: 10,
+      scenario: '你正在准备一份关于“未来十年城市交通发展趋势”的研究报告。资料收集阶段，你发现了两类截然不同的信息源：一类是各地交通部门发布的历史运营数据和年度统计报告，数据详实但预测性较弱；另一类是前沿科技公司和智库发布的概念白皮书，充满对未来技术的设想，但缺乏现实数据支撑。你的导师希望报告既有扎实的数据基础，又有前瞻性的洞察。但时间和篇幅都有限，很难两者兼顾。你会更侧重引用哪类资料？',
+      options: [
+        { text: '更侧重引用官方数据和统计报告，因为只有建立在真实数据基础上的分析才经得起推敲，未来的洞察也应该从现实问题出发', dim: 'S', dir: 1 },
+        { text: '更偏好前沿科技公司和智库的白皮书，因为交通行业正处于变革期，理解未来的可能性比描述现状更有价值', dim: 'N', dir: 1 }
+      ]
+    },
+    {
+      id: 11,
+      scenario: '你的室友最近经历了一次职业上的重大挫折——他满怀期待地竞聘一个内部晋升岗位，结果失败了，而获得晋升的是一位他平时不太认可的同事。室友非常沮丧，甚至开始怀疑自己的职业能力。他连续几天都把自己关在房间里，也不太愿意和人交流。你作为室友，既想给他空间，又担心他陷入过度自我否定。你决定采取行动，但不确定怎样才是最好的方式。你更倾向于怎么做？',
+      options: [
+        { text: '找个合适的时机，用比较直接但温和的方式和他聊一聊，帮他客观分析这次竞聘中可能存在的问题，以及未来可以提升的方向', dim: 'T', dir: 1 },
+        { text: '先不做过多分析，而是通过一些生活中的小举动关心他——比如做一顿他爱吃的饭、陪他看部电影，让他感受到支持，等他愿意主动开口', dim: 'F', dir: 1 }
+      ]
+    },
+    {
+      id: 12,
+      scenario: '你获得了一个去海外分公司短期工作三个月的机会，这既是挑战也是成长机会。公司提供了非常优厚的待遇，但同时也意味着你需要暂时离开熟悉的生活圈和伴侣。出发前，你需要在两周内做出决定并完成一系列准备——包括签证、租房、工作交接等。你向来喜欢有条不紊地推进事情，但这次的时间窗口确实有些紧张。面对这个重要且紧急的任务，你的第一反应是？',
+      options: [
+        { text: '立刻列出详细的时间表和任务清单，按优先级逐一推进，确保在出发前把所有事项都落实到位，不留尾巴', dim: 'J', dir: 1 },
+        { text: '先抓住最关键的事项（如签证和机票），其他方面保持灵活应变，相信到达后会有办法解决，不想让自己被繁琐的准备工作困住', dim: 'P', dir: 1 }
+      ]
+    },
+    {
+      id: 13,
+      scenario: '你所在的部门最近来了一批新同事，其中有一位性格非常外向，刚到岗几天就主动邀请大家一起聚餐。聚餐时，这位新同事非常健谈，主动分享了自己过往的经历和观点，也热情地询问每个人的情况。你观察到有些老同事对此反应比较积极，但也有几位显得不太自在。作为团队中的资深成员，你希望帮助新同事更好地融入，但也不想让氛围变得尴尬。你会如何把握这个分寸？',
+      options: [
+        { text: '积极参与对话，主动和新同事交流工作心得，同时用轻松的方式调节话题，带动更安静的同事也加入到讨论中', dim: 'E', dir: 1 },
+        { text: '保持比较温和的回应节奏，在新同事需要时给予具体帮助，但不会刻意活跃气氛，相信每个人都有自己的相处节奏', dim: 'I', dir: 1 }
+      ]
+    },
+    {
+      id: 14,
+      scenario: '你的公司正在考虑采购一套新的企业管理系统，市面上有两套主流方案：一套是功能成熟、界面朴实但价格适中的老牌系统；另一套是设计前卫、集成了AI分析功能但费用较高且需要团队重新学习的新系统。你被选为选型小组的成员，需要给出专业建议。你发现团队内部对此也有分歧：运营部门倾向于保守选择，而技术部门则被新系统的前沿功能吸引。你会更支持哪种方案？',
+      options: [
+        { text: '支持老牌系统，因为稳定性和性价比对于企业日常运营更为重要，减少迁移成本和培训周期能更快看到实际效益', dim: 'S', dir: 1 },
+        { text: '倾向于新系统，因为AI分析功能可能带来运营效率的质变，虽然前期有学习成本，但长远看更符合公司数字化转型的方向', dim: 'N', dir: 1 }
+      ]
+    },
+    {
+      id: 15,
+      scenario: '你的一位年轻下属最近工作状态明显下滑，不仅经常迟到，提交的报告质量也不如从前。你私下了解到，他家里最近遇到了一些经济困难，导致他不得不在下班后兼职送外卖来补贴家用。你理解他的处境，但同时你也需要确保团队整体的工作产出不受影响。作为管理者，你需要做出一个平衡的决策。你更倾向于采取哪种方式？',
+      options: [
+        { text: '与他进行正式但坦诚的一对一谈话，明确当前工作要求的标准，同时提供力所能及的支持（如弹性工时或短期资源帮助）', dim: 'T', dir: 1 },
+        { text: '给予更多的耐心和人文关怀，适当放宽对他的短期绩效要求，并主动询问他是否需要额外的帮助或资源协调', dim: 'F', dir: 1 }
+      ]
+    },
+    {
+      id: 16,
+      scenario: '你和一群志同道合的朋友决定利用周末时间共同运营一个小型播客节目，主题是探讨当代年轻人的生活与心理状态。你们已经录制了三期，收到了不错的反馈。但大家对于发展方向产生了分歧：一半人希望保持轻松自然的聊天风格，认为真实感是节目的核心魅力；另一半人希望增加更多结构化的访谈和专题策划，认为这样能提升内容深度和传播力。你是节目最初的发起人之一，你的倾向会影响整个方向。你更支持哪种思路？',
+      options: [
+        { text: '支持结构化访谈和专题策划，因为清晰的流程和深度内容能让节目走得更远，也更容易积累忠实听众和品牌价值', dim: 'J', dir: 1 },
+        { text: '坚持轻松自然的聊天风格，因为这种真实感和即兴的火花正是播客区别于其他内容形式的独特魅力，过度策划反而会失去灵魂', dim: 'P', dir: 1 }
+      ]
+    },
+    {
+      id: 17,
+      scenario: '你正在参加一个行业交流晚宴，现场有超过一百位来自不同公司的专业人士。你被安排坐在一张十人圆桌上，同桌的人大部分互不相识。晚餐开始后，大家先是简单做了自我介绍，随后陷入了短暂的话题空白。你注意到隔壁桌已经热闹地聊起来了，而你所在的桌子气氛有些冷清。你既不想显得太刻意，也觉得这种场合正是拓展人脉的好机会。你通常会在这种场合怎么做？',
+      options: [
+        { text: '主动抛出一个开放式话题（比如询问大家对行业最新政策的看法），引导同桌的人参与讨论，帮助打破僵局', dim: 'E', dir: 1 },
+        { text: '先观察同桌中哪些人看起来比较友善或有趣，然后选择时机和身边的人进行一对一的、更深入的交流，不急于覆盖所有人', dim: 'I', dir: 1 }
+      ]
+    },
+    {
+      id: 18,
+      scenario: '你的公司正在筹备年度创新大奖，鼓励员工提出能够改善产品或流程的创意方案。你有一个酝酿已久的想法——基于用户行为数据开发一个智能推荐模块，这个想法如果实现可能显著提升用户体验。但你知道，要推动这个想法落地，需要说服技术、产品和市场三个部门的负责人共同支持，而他们各自都有不同的优先级和顾虑。你清楚这是一个需要多方协调的复杂过程。你更倾向于如何启动这件事？',
+      options: [
+        { text: '先准备一份包含数据支撑、成本预估和收益分析的具体提案，用清晰的结构和逻辑去说服每个相关方，争取他们的正式认可', dim: 'T', dir: 1 },
+        { text: '先和相关部门的几位关键同事私下交流想法，了解他们的关切和期望，建立初步共识后再逐步推动更正式的讨论', dim: 'F', dir: 1 }
+      ]
+    },
+    {
+      id: 19,
+      scenario: '你所在的城市最近开通了一条新的地铁线路，你发现这条线路恰好连接了你家和公司，通勤时间有望从原来的五十分钟缩短到三十分钟。你非常期待这次变化，但也注意到新线路目前还处于试运营阶段，班次间隔较长，而且换乘站的指引标识还不够清晰。你希望在适应新通勤方式的同时，确保不会因为意外情况而迟到。面对这个新变化，你更倾向于采取哪种应对方式？',
+      options: [
+        { text: '提前规划好新的通勤路线和时间表，先试乘几次，记录下各个关键时间点，建立一套稳定的出行计划后再正式采用', dim: 'J', dir: 1 },
+        { text: '直接开始使用新线路通勤，根据每天的实际体验灵活调整出发时间，相信经过一段时间的摸索会自然形成最合适的节奏', dim: 'P', dir: 1 }
+      ]
+    },
+    {
+      id: 20,
+      scenario: '你所在的行业正在经历一轮由AI技术驱动的深刻变革，许多传统岗位的职能正在被重新定义。你身边有同事选择积极拥抱变化，主动学习新工具；也有同事感到焦虑，担心自己的经验会被技术替代。你在这个行业已经积累了近十年的专业经验，但你意识到，继续依赖过去的经验可能不足以应对未来的挑战。你需要为自己的职业发展做出一个关键的定位调整。你更倾向于如何看待这个变化？',
+      options: [
+        { text: '正视AI技术带来的冲击，主动分析哪些核心能力是AI无法替代的，然后系统性地学习新工具和新方法，让自己成为“人机协作”的专家', dim: 'N', dir: 1 },
+        { text: '更关注自己当前岗位中那些需要深度人际判断和复杂决策的部分，相信技术是工具而非替代，深耕现有领域的专业深度', dim: 'S', dir: 1 }
+      ]
+    }
+  ];
+
+  // ============================================================
+  // 2. 维度映射 & 结果描述
+  // ============================================================
+  const DIM_MAP = {
+    E: { label: '外向', opposite: 'I' },
+    I: { label: '内向', opposite: 'E' },
+    S: { label: '感觉', opposite: 'N' },
+    N: { label: '直觉', opposite: 'S' },
+    T: { label: '思考', opposite: 'F' },
+    F: { label: '情感', opposite: 'T' },
+    J: { label: '判断', opposite: 'P' },
+    P: { label: '感知', opposite: 'J' },
+  };
+
+  const TYPE_DESC = {
+    'INTJ': '战略家 · 用逻辑构建未来的蓝图',
+    'INTP': '思想家 · 在抽象概念中寻找真理',
+    'ENTJ': '指挥官 · 将愿景转化为现实',
+    'ENTP': '辩论家 · 在挑战中激发创新',
+    'INFJ': '倡导者 · 用理想照亮他人',
+    'INFP': '调停者 · 在诗意中寻找意义',
+    'ENFJ': '教育家 · 用热情点燃团队',
+    'ENFP': '竞选者 · 在可能性中自由探索',
+    'ISTJ': '检查员 · 用秩序守护承诺',
+    'ISFJ': '守护者 · 用温暖滋养他人',
+    'ESTJ': '执行者 · 用效率驱动成果',
+    'ESFJ': '领事者 · 用关怀凝聚社群',
+    'ISTP': '手艺人 · 在行动中解决问题',
+    'ISFP': '探险家 · 在美感中表达自我',
+    'ESTP': '企业家 · 在冒险中抓住机会',
+    'ESFP': '表演者 · 在欢乐中点亮生活',
+  };
+
+  // ============================================================
+  // 3. 应用状态
+  // ============================================================
+  const state = {
+    currentIndex: 0,
+    answers: new Array(QUESTIONS.length).fill(null),
+    finished: false,
+  };
+
+  const cardEl = document.getElementById('cardContainer');
+  const progressText = document.getElementById('progressText');
+  const progressFill = document.getElementById('progressFill');
+
+  // ============================================================
+  // 4. 渲染
+  // ============================================================
+  function render() {
+    if (state.finished) {
+      renderResult();
+      return;
+    }
+    renderQuestion();
+  }
+
+  function renderHome() {
+    cardEl.innerHTML = `
+      <div class="card home">
+        <div class="badge">✨ 20个深度情境 · 细致判断</div>
+        <h2>在复杂情境中认识自己</h2>
+        <p>基于MBTI框架，通过20个贴近真实生活与工作场景的复杂情境，帮助你更细致地理解自己在面对压力、冲突和选择时的自然倾向。</p>
+        <button class="restart-btn" onclick="startTest()">开始测试 →</button>
+      </div>
+    `;
+    progressText.textContent = '0 / 20';
+    progressFill.style.width = '0%';
+  }
+
+  function renderQuestion() {
+    const idx = state.currentIndex;
+    const q = QUESTIONS[idx];
+    const total = QUESTIONS.length;
+    const answered = state.answers[idx] !== null;
+
+    let optionsHtml = q.options.map((opt, optIdx) => {
+      const checked = state.answers[idx] === optIdx ? 'checked' : '';
+      const selectedClass = state.answers[idx] === optIdx ? 'selected' : '';
+      return `
+        <div class="option-item ${selectedClass}" onclick="selectOption(${idx}, ${optIdx})">
+          <input type="radio" name="q_${idx}" id="opt_${idx}_${optIdx}" value="${optIdx}" ${checked}>
+          <label for="opt_${idx}_${optIdx}">${opt.text}</label>
+        </div>
+      `;
+    }).join('');
+
+    const pct = Math.round(((idx) / total) * 100);
+    progressText.textContent = `${idx+1} / ${total}`;
+    progressFill.style.width = `${pct}%`;
+
+    const isFirst = idx === 0;
+    const isLast = idx === total - 1;
+
+    cardEl.innerHTML = `
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <span style="font-size:14px; font-weight:500; color:#2e5e72;">情境 ${idx+1} / ${total}</span>
+          <span style="font-size:13px; background:#dce9f0; padding:2px 16px; border-radius:20px; color:#12475e;">选择倾向</span>
+        </div>
+        <div class="scenario">
+          <div class="label">📌 情境</div>
+          <div class="text">${q.scenario}</div>
+        </div>
+        <div class="options">${optionsHtml}</div>
+        <div class="btn-group">
+          <button class="btn btn-secondary" onclick="prevQuestion()" ${isFirst ? 'disabled' : ''}>⬅ 上一题</button>
+          <button class="btn btn-primary" onclick="nextQuestion()" ${!answered ? 'disabled' : ''}>
+            ${isLast ? '查看结果 🎯' : '下一题 ➔'}
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderResult() {
+    const scores = computeScores();
+    const type = computeType(scores);
+    const desc = TYPE_DESC[type] || '独特的你';
+
+    progressText.textContent = '完成 🎉';
+    progressFill.style.width = '100%';
+
+    const dims = [
+      { label: 'E / I', val: scores.EI, left: 'E', right: 'I' },
+      { label: 'S / N', val: scores.SN, left: 'S', right: 'N' },
+      { label: 'T / F', val: scores.TF, left: 'T', right: 'F' },
+      { label: 'J / P', val: scores.JP, left: 'J', right: 'P' },
+    ];
+
+    let chartHtml = dims.map(d => {
+      const pct = Math.min(Math.max((d.val + 1) / 2 * 100, 5), 95);
+      return `
+        <div class="dimension-item">
+          <div class="label">${d.left}</div>
+          <div class="bar-bg"><div class="bar-fill" style="width:${pct}%;"></div></div>
+          <div class="value">${d.right} ${Math.round((1 - (d.val+1)/2)*100)}%</div>
+        </div>
+      `;
+    }).join('');
+
+    cardEl.innerHTML = `
+      <div class="card result">
+        <div class="result-type">${type}</div>
+        <div class="result-name">${desc}</div>
+        <div class="result-desc">你倾向于 ${type.split('').join(' · ')} 的组合，在复杂情境中的反应体现了你在决策、社交和生活方式上的独特偏好。</div>
+        <div class="dimension-chart">${chartHtml}</div>
+        <button class="restart-btn" onclick="resetTest()">🔄 重新测试</button>
+        <div style="margin-top:16px; font-size:14px; color:#386477;">💡 性格无优劣，认识自己的倾向是为了更自在地做出选择。</div>
+      </div>
+    `;
+  }
+
+  // ============================================================
+  // 5. 交互逻辑
+  // ============================================================
+  function startTest() {
+    state.currentIndex = 0;
+    state.answers.fill(null);
+    state.finished = false;
+    render();
+  }
+
+  // 选择选项 → 保存答案 → 自动跳转下一题
+  function selectOption(idx, optIdx) {
+    // 如果已经选过同一选项，不做任何事
+    if (state.answers[idx] === optIdx) return;
+    
+    // 保存答案
+    state.answers[idx] = optIdx;
+    
+    // 重新渲染当前题（更新UI选中状态）
+    renderQuestion();
+    
+    // 自动跳转下一题（延迟一点点，让用户看到选中效果）
+    setTimeout(() => {
+      const isLast = idx === QUESTIONS.length - 1;
+      if (isLast) {
+        state.finished = true;
+        render();
+      } else {
+        state.currentIndex = idx + 1;
+        render();
+      }
+    }, 200);
+  }
+
+  function nextQuestion() {
+    const idx = state.currentIndex;
+    if (state.answers[idx] === null) return;
+    if (idx === QUESTIONS.length - 1) {
+      state.finished = true;
+      render();
+      return;
+    }
+    state.currentIndex = idx + 1;
+    render();
+  }
+
+  function prevQuestion() {
+    if (state.currentIndex > 0) {
+      state.currentIndex--;
+      render();
+    }
+  }
+
+  function resetTest() {
+    state.finished = false;
+    state.currentIndex = 0;
+    state.answers.fill(null);
+    renderHome();
+  }
+
+  // ============================================================
+  // 6. 计分引擎
+  // ============================================================
+  function computeScores() {
+    const dimScores = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
+
+    QUESTIONS.forEach((q, idx) => {
+      const optIdx = state.answers[idx];
+      if (optIdx === null) return;
+      const opt = q.options[optIdx];
+      const dim = opt.dim;
+      const dir = opt.dir;
+      if (dir === 1) {
+        dimScores[dim] += 1;
+      } else {
+        const opposite = DIM_MAP[dim].opposite;
+        dimScores[opposite] += 1;
+      }
+    });
+
+    function pair(a, b) {
+      const total = dimScores[a] + dimScores[b];
+      if (total === 0) return 0;
+      const diff = (dimScores[a] - dimScores[b]) / total;
+      return Math.min(Math.max(diff, -1), 1);
+    }
+
+    return {
+      EI: pair('E', 'I'),
+      SN: pair('S', 'N'),
+      TF: pair('T', 'F'),
+      JP: pair('J', 'P'),
+    };
+  }
+
+  function computeType(scores) {
+    const e = scores.EI > 0 ? 'E' : 'I';
+    const s = scores.SN > 0 ? 'S' : 'N';
+    const t = scores.TF > 0 ? 'T' : 'F';
+    const j = scores.JP > 0 ? 'J' : 'P';
+    return e + s + t + j;
+  }
+
+  // ============================================================
+  // 7. 启动
+  // ============================================================
+  renderHome();
+</script>
+
+</body>
+</html>
